@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student TimeTables - Academic ERP</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Academic ERP<small>Admin - Student TimeTable</small></div>
+      <div class="topbar-spacer"></div>
+      <div class="who"><div class="who-name" id="who-name"></div><div class="who-role" id="who-role"></div></div>
+      <button class="btn btn-light" id="logout-btn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <h1>Student TimeTables</h1>
+    </div>
+
+    <div class="admin-layout">
+      <section class="panel admin-search" aria-label="Find a student">
+        <form id="search-form" class="search-box" autocomplete="off">
+          <div class="field">
+            <label for="search-text">Name, roll number or e-mail</label>
+            <input type="search" id="search-text" maxlength="60" placeholder="e.g. MT2026059 or Ananya">
+          </div>
+          <div class="field">
+            <label for="search-domain">Domain</label>
+            <select id="search-domain"><option value="">All domains</option></select>
+          </div>
+          <div class="search-actions">
+            <button class="btn btn-primary" type="submit">Search</button>
+            <button class="btn" type="button" id="search-reset">Reset</button>
+          </div>
+        </form>
+        <div id="search-message" class="search-message" hidden></div>
+        <ul id="student-list" class="student-list"></ul>
+        <div class="list-foot">
+          <span id="list-count"></span>
+          <span>
+            <button class="btn" type="button" id="page-prev">Prev</button>
+            <button class="btn" type="button" id="page-next">Next</button>
+          </span>
+        </div>
+      </section>
+
+      <section id="timetable-root" aria-live="polite">
+        <div class="panel empty">Pick a student from the list to see the timetable.</div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/js/admin-page.js"></script>
+</body>
+</html>
